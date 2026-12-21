@@ -1,0 +1,101 @@
+:root {
+  --orbit-bg: #faf8f5;
+  --orbit-surface: #ffffff;
+  --orbit-surface-muted: #f4f1ea;
+  --orbit-ink: #18181b;
+  --orbit-ink-muted: #52525b;
+  --orbit-ink-subtle: #71717a;
+  --orbit-border: #e7e5e0;
+  --orbit-accent: #4f46e5;
+  --orbit-accent-soft: #eef2ff;
+  --orbit-shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.04), 0 1px 2px rgba(24, 24, 27, 0.02);
+  --orbit-shadow-md: 0 8px 24px rgba(24, 24, 27, 0.05);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--orbit-bg);
+  color: var(--orbit-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.orbit-card {
+  background-color: var(--orbit-surface);
+  border: 1px solid var(--orbit-border);
+  border-radius: 16px;
+  box-shadow: var(--orbit-shadow-sm);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.orbit-card-interactive:hover {
+  border-color: #d6d3cb;
+  box-shadow: var(--orbit-shadow-md);
+}
+
+.orbit-post-image-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--orbit-border);
+  background-color: var(--orbit-surface-muted);
+}
+
+.orbit-post-image {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.orbit-preview-image {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--orbit-border);
+}
+
+.orbit-focus-ring:focus-visible {
+  outline: 2px solid var(--orbit-accent);
+  outline-offset: 2px;
+}
+
+.orbit-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--orbit-ink-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.orbit-nav-item:hover {
+  background-color: var(--orbit-surface-muted);
+  color: var(--orbit-ink);
+}
+
+.orbit-nav-item.active {
+  background-color: var(--orbit-accent-soft);
+  color: var(--orbit-accent);
+  font-weight: 600;
+}

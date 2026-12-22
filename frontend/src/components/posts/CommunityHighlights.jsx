@@ -1,5 +1,5 @@
-import { Box, Stack, Typography } from '@mui/material';
-import { getAvatarTone } from '../../utils/formatters.js';
+import { Avatar, Box, Stack, Typography } from '@mui/material';
+import { getAvatarTone, getInitials } from '../../utils/formatters.js';
 
 export function CommunityHighlights({ posts = [] }) {
   const highlights = [];
@@ -25,29 +25,27 @@ export function CommunityHighlights({ posts = [] }) {
     <Box
       className="orbit-card"
       component="section"
-      aria-label="Community highlights"
+      aria-label="Community photo highlights"
       sx={{ p: { xs: 1.75, sm: 2.25 }, mb: 2.5, overflow: 'hidden' }}
     >
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.75 }}>
         <Box>
           <Typography variant="subtitle1" fontWeight={750}>Community moments</Typography>
           <Typography variant="caption" color="text.secondary">
-            Recent photos shared by people on Orbit
+            A quick look at photos shared by the community
           </Typography>
         </Box>
         <Typography variant="caption" color="primary.main" fontWeight={700}>
-          {highlights.length} {highlights.length === 1 ? 'moment' : 'moments'}
+          {highlights.length} {highlights.length === 1 ? 'photo' : 'photos'}
         </Typography>
       </Stack>
 
       <Stack
         direction="row"
-        spacing={1.75}
+        spacing={1.25}
         sx={{
           overflowX: 'auto',
-          pb: 0.5,
-          mx: -0.25,
-          px: 0.25,
+          pb: 0.75,
           scrollbarWidth: 'thin',
           '&::-webkit-scrollbar': { height: 4 },
           '&::-webkit-scrollbar-thumb': { bgcolor: 'divider', borderRadius: 8 },
@@ -63,42 +61,75 @@ export function CommunityHighlights({ posts = [] }) {
               onClick={() => jumpToPost(post.id)}
               aria-label={`View photo post by ${post.username}`}
               sx={{
-                flex: '0 0 76px',
-                width: 76,
-                border: 0,
+                position: 'relative',
+                flex: '0 0 116px',
+                width: 116,
+                height: 142,
+                overflow: 'hidden',
+                border: '1px solid',
+                borderColor: 'divider',
+                borderRadius: 3,
                 p: 0,
-                bgcolor: 'transparent',
+                bgcolor: 'background.default',
                 cursor: 'pointer',
-                textAlign: 'center',
-                color: 'text.primary',
-                '&:hover .orbit-highlight-ring': { transform: 'scale(1.045)' },
-                '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 3, borderRadius: 2 },
+                textAlign: 'left',
+                color: 'common.white',
+                '&:hover img': { transform: 'scale(1.06)' },
+                '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 3 },
               }}
             >
               <Box
-                className="orbit-highlight-ring"
+                component="img"
+                src={post.imageUrl}
+                alt={`Photo shared by ${post.username}`}
+                loading="lazy"
                 sx={{
-                  width: 68,
-                  height: 68,
-                  mx: 'auto',
-                  p: '3px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #f6a54b, #e34d83 55%, #7656d8)',
-                  transition: 'transform 160ms ease',
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  transition: 'transform 220ms ease',
+                }}
+              />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(180deg, rgba(0,0,0,0.04) 35%, rgba(0,0,0,0.72) 100%)',
+                }}
+              />
+              <Avatar
+                sx={{
+                  position: 'absolute',
+                  top: 9,
+                  left: 9,
+                  width: 29,
+                  height: 29,
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  bgcolor: tone.bg,
+                  color: tone.fg,
+                  border: '2px solid #fff',
                 }}
               >
-                <Box sx={{ width: '100%', height: '100%', p: '2px', borderRadius: '50%', bgcolor: 'background.paper' }}>
-                  <Box
-                    component="img"
-                    src={post.imageUrl}
-                    alt=""
-                    loading="lazy"
-                    sx={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', borderRadius: '50%' }}
-                    onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
-                  />
-                </Box>
-              </Box>
-              <Typography variant="caption" noWrap display="block" sx={{ mt: 0.75, fontWeight: 600 }}>
+                {getInitials(post.username)}
+              </Avatar>
+              <Typography
+                variant="caption"
+                sx={{
+                  position: 'absolute',
+                  left: 10,
+                  right: 8,
+                  bottom: 9,
+                  color: '#fff',
+                  fontWeight: 750,
+                  textShadow: '0 1px 4px rgba(0,0,0,.35)',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 {post.username || 'Member'}
               </Typography>
             </Box>

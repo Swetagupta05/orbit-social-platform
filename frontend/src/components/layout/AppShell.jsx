@@ -23,7 +23,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { getAvatarTone, getInitials } from '../../utils/formatters.js';
 import { OrbitLogo } from '../brand/OrbitLogo.jsx';
 
-export function AppShell({ children, onComposeFocus, totalPostsCount }) {
+export function AppShell({ children, onComposeFocus, totalPostsCount, contributorCount = 0, photoPostCount = 0 }) {
   const { user, isAuthenticated, logout } = useAuth();
   const { showSuccess, showError } = useToast();
   const navigate = useNavigate();
@@ -303,41 +303,38 @@ export function AppShell({ children, onComposeFocus, totalPostsCount }) {
         >
           <Stack spacing={2}>
             <Box className="orbit-card" sx={{ p: 2.25 }}>
-              <Typography
-                variant="overline"
-                sx={{
-                  color: 'primary.main',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  display: 'block',
-                  mb: 0.5,
-                }}
-              >
-                About Orbit
+              <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 750, letterSpacing: '0.08em' }}>
+                Your community
               </Typography>
-              <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 0.75 }}>
-                Connect. Share. Belong.
+              <Typography variant="subtitle1" fontWeight={750} sx={{ mt: 0.25 }}>
+                A little more connected, every day.
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6, mb: 1.75 }}>
-                A calm space for community updates, photography, and thoughtful discussions.
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6, mt: 0.75, mb: 1.75 }}>
+                Discover ideas, share everyday moments and join conversations from across Orbit.
               </Typography>
               <Divider sx={{ mb: 1.5 }} />
-              <Stack direction="row" justifyContent="space-between" alignItems="center">
-                <Typography variant="caption" color="text.secondary">
-                  Published posts
-                </Typography>
-                <Typography variant="body2" fontWeight={700}>
-                  {typeof totalPostsCount === 'number' ? totalPostsCount : '—'}
-                </Typography>
+              <Stack spacing={1.35}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Typography variant="caption" color="text.secondary">Published posts</Typography>
+                  <Typography variant="body2" fontWeight={750}>{typeof totalPostsCount === 'number' ? totalPostsCount : '—'}</Typography>
+                </Stack>
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Typography variant="caption" color="text.secondary">Contributors in loaded feed</Typography>
+                  <Typography variant="body2" fontWeight={750}>{contributorCount}</Typography>
+                </Stack>
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Typography variant="caption" color="text.secondary">Photo moments loaded</Typography>
+                  <Typography variant="body2" fontWeight={750}>{photoPostCount}</Typography>
+                </Stack>
               </Stack>
             </Box>
 
-            <Box className="orbit-card" sx={{ p: 2.25, bgcolor: '#F6F4EE' }}>
-              <Typography variant="body2" fontWeight={700} sx={{ mb: 0.75 }}>
-                Sharing guidelines
+            <Box className="orbit-card" sx={{ p: 2.25, bgcolor: '#F4F1EA' }}>
+              <Typography variant="body2" fontWeight={750} sx={{ mb: 0.75 }}>
+                Make space for good conversations
               </Typography>
-              <Typography variant="caption" color="text.secondary" component="div" sx={{ lineHeight: 1.6 }}>
-                Share text notes, standalone images, or both together. Keep discussions constructive and kind.
+              <Typography variant="caption" color="text.secondary" component="div" sx={{ lineHeight: 1.65 }}>
+                Share something useful, celebrate a moment, and keep replies thoughtful. Text and image posts are welcome.
               </Typography>
             </Box>
           </Stack>

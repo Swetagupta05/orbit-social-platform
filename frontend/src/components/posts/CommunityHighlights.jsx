@@ -21,12 +21,14 @@ export function CommunityHighlights({ posts = [] }) {
     });
   };
 
+  const isSingleHighlight = highlights.length === 1;
+
   return (
     <Box
       className="orbit-card"
       component="section"
       aria-label="Community photo highlights"
-      sx={{ p: { xs: 1.75, sm: 2.25 }, mb: 2.5, overflow: 'hidden' }}
+      sx={{ p: { xs: 1.5, sm: 2.25 }, mb: 2.5, overflow: 'hidden' }}
     >
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.75 }}>
         <Box>
@@ -44,7 +46,8 @@ export function CommunityHighlights({ posts = [] }) {
         direction="row"
         spacing={1.25}
         sx={{
-          overflowX: 'auto',
+          display: isSingleHighlight ? 'block' : 'flex',
+          overflowX: isSingleHighlight ? 'visible' : 'auto',
           pb: 0.75,
           scrollbarWidth: 'thin',
           '&::-webkit-scrollbar': { height: 4 },
@@ -62,13 +65,14 @@ export function CommunityHighlights({ posts = [] }) {
               aria-label={`View photo post by ${post.username}`}
               sx={{
                 position: 'relative',
-                flex: '0 0 116px',
-                width: 116,
-                height: 142,
+                flex: isSingleHighlight ? '1 1 auto' : '0 0 116px',
+                display: isSingleHighlight ? 'block' : 'inline-flex',
+                width: isSingleHighlight ? '100%' : 116,
+                height: isSingleHighlight ? { xs: 150, sm: 176 } : 142,
                 overflow: 'hidden',
                 border: '1px solid',
                 borderColor: 'divider',
-                borderRadius: 3,
+                borderRadius: isSingleHighlight ? 2.5 : 3,
                 p: 0,
                 bgcolor: 'background.default',
                 cursor: 'pointer',

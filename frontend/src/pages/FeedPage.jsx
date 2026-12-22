@@ -124,8 +124,6 @@ export function FeedPage() {
         </Tooltip>
       </Stack>
 
-      {posts.length > 0 && <CommunityHighlights posts={posts} />}
-
       {/* Post Composer or Guest Invitation */}
       {isHydrating ? (
         <Box className="orbit-card" sx={{ p: 2.5, mb: 3 }}>
@@ -199,6 +197,8 @@ export function FeedPage() {
           </Stack>
         </Box>
       )}
+
+      {posts.length > 0 && <CommunityHighlights posts={posts} />}
 
       {/* Feed States */}
       {isLoading ? (

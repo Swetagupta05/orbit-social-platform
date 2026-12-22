@@ -1,4 +1,8 @@
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
+import DynamicFeedRoundedIcon from '@mui/icons-material/DynamicFeedRounded';
+import NotesRoundedIcon from '@mui/icons-material/NotesRounded';
 import {
   Box,
   Button,
@@ -6,10 +10,13 @@ import {
   IconButton,
   Skeleton,
   Stack,
+  TextField,
+  InputAdornment,
+  Chip,
   Tooltip,
   Typography,
 } from '@mui/material';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { extractApiError } from '../api/client.js';
 import { EmptyFeedState } from '../components/feedback/EmptyFeedState.jsx';
@@ -26,6 +33,8 @@ export function FeedPage() {
   const { user, isAuthenticated, isHydrating } = useAuth();
   const navigate = useNavigate();
   const composerInputRef = useRef(null);
+  const [feedFilter, setFeedFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     document.title = 'Orbit — Community Feed';
@@ -58,6 +67,19 @@ export function FeedPage() {
   }, [data]);
 
   const totalPostsCount = data?.pages?.[0]?.pagination?.total;
+  const visiblePosts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return posts.filter((post) => {
+      const matchesType =
+        feedFilter === 'all' ||
+        (feedFilter === 'photos' && Boolean(post.imageUrl)) ||
+        (feedFilter === 'text' && !post.imageUrl);
+      const searchableText = String(post.username || '') + ' ' + String(post.text || '');
+      return matchesType && (!query || searchableText.toLowerCase().includes(query));
+    });
+  }, [posts, feedFilter, searchQuery]);
+  const contributorCount = new Set(posts.map((post) => post.username).filter(Boolean)).size;
+  const photoPostCount = posts.filter((post) => Boolean(post.imageUrl)).length;
 
   const focusComposer = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -67,7 +89,7 @@ export function FeedPage() {
   };
 
   return (
-    <AppShell onComposeFocus={focusComposer} totalPostsCount={totalPostsCount}>
+    <AppShell onComposeFocus={focusComposer} totalPostsCount={totalPostsCount} contributorCount={contributorCount} photoPostCount={photoPostCount}>
       {/* Editorial Feed Header */}
       <Stack
         direction="row"
@@ -144,6 +166,40 @@ export function FeedPage() {
         </Box>
       )}
 
+      {!isLoading && !isError && posts.length > 0 && (
+        <Box sx={{ mb: 2.25 }}>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25}
+            alignItems={{ xs: 'stretch', sm: 'center' }} justifyContent="space-between" sx={{ mb: 1.25 }}>
+            <Box>
+              <Typography variant="subtitle1" fontWeight={750}>Explore the community</Typography>
+              <Typography variant="caption" color="text.secondary">
+                Find conversations and moments shared on Orbit
+              </Typography>
+            </Box>
+            <TextField
+              size="small"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search people or posts"
+              aria-label="Search people or posts in loaded feed"
+              sx={{ width: { xs: '100%', sm: 260 }, '& .MuiOutlinedInput-root': { bgcolor: 'background.paper', borderRadius: 3 } }}
+              InputProps={{ startAdornment: <InputAdornment position="start"><SearchRoundedIcon fontSize="small" color="action" /></InputAdornment> }}
+            />
+          </Stack>
+          <Stack direction="row" spacing={1} sx={{ overflowX: 'auto', pb: 0.5 }}>
+            <Chip icon={<DynamicFeedRoundedIcon />} label="All posts" clickable
+              color={feedFilter === 'all' ? 'primary' : 'default'}
+              variant={feedFilter === 'all' ? 'filled' : 'outlined'} onClick={() => setFeedFilter('all')} />
+            <Chip icon={<PhotoLibraryOutlinedIcon />} label={"Photos · " + photoPostCount} clickable
+              color={feedFilter === 'photos' ? 'primary' : 'default'}
+              variant={feedFilter === 'photos' ? 'filled' : 'outlined'} onClick={() => setFeedFilter('photos')} />
+            <Chip icon={<NotesRoundedIcon />} label="Text posts" clickable
+              color={feedFilter === 'text' ? 'primary' : 'default'}
+              variant={feedFilter === 'text' ? 'filled' : 'outlined'} onClick={() => setFeedFilter('text')} />
+          </Stack>
+        </Box>
+      )}
+
       {/* Feed States */}
       {isLoading ? (
         <FeedSkeleton count={3} />
@@ -158,12 +214,23 @@ export function FeedPage() {
           onAction={() => (isAuthenticated ? focusComposer() : navigate('/register'))}
         />
       ) : (
+        visiblePosts.length === 0 ? (
+          <Box className="orbit-card" sx={{ p: 3, textAlign: 'center' }}>
+            <Typography fontWeight={700}>No matching posts</Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+              Try another search or switch the post filter.
+            </Typography>
+            <Button sx={{ mt: 1.5 }} onClick={() => { setSearchQuery(''); setFeedFilter('all'); }}>
+              Clear filters
+            </Button>
+          </Box>
+        ) : (
         <Stack spacing={2.25}>
-          {posts.map((post) => (
+          {visiblePosts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}
 
-          {hasNextPage && (
+          {hasNextPage && feedFilter === 'all' && !searchQuery.trim() && (
             <Box sx={{ textAlign: 'center', pt: 1 }}>
               <Button
                 variant="outlined"
@@ -176,6 +243,7 @@ export function FeedPage() {
             </Box>
           )}
         </Stack>
+        )
       )}
     </AppShell>
   );

@@ -114,19 +114,37 @@ export function PostComposer({ user, inputRef }) {
       component="form"
       onSubmit={handleSubmit}
       className="orbit-card"
-      sx={{ p: { xs: 2, sm: 2.5 }, mb: 3 }}
+      sx={{
+        p: { xs: 2, sm: 2.5 },
+        mb: 3,
+        background: 'linear-gradient(145deg, #FFFFFF 0%, #FCFBF9 100%)',
+      }}
     >
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+        <Box>
+          <Typography variant="subtitle1" fontWeight={800}>Create a post</Typography>
+          <Typography variant="caption" color="text.secondary">
+            Share a thought, a photo, or a moment with the community.
+          </Typography>
+        </Box>
+        <Typography
+          variant="caption"
+          sx={{ px: 1.25, py: 0.5, borderRadius: 5, bgcolor: '#EEF2FF', color: '#4F46E5', fontWeight: 700 }}
+        >
+          COMMUNITY
+        </Typography>
+      </Stack>
       <Stack direction="row" spacing={1.5} alignItems="flex-start">
         <Avatar
           sx={{
-            width: 40,
-            height: 40,
+            width: { xs: 36, sm: 42 },
+            height: { xs: 36, sm: 42 },
             fontSize: '0.875rem',
             fontWeight: 700,
             bgcolor: tone.bg,
             color: tone.fg,
             mt: 0.5,
-            display: { xs: 'none', sm: 'flex' },
+            display: 'flex',
           }}
         >
           {getInitials(user?.username)}
@@ -150,7 +168,10 @@ export function PostComposer({ user, inputRef }) {
             inputProps={{ maxLength: MAX_POST_TEXT_LENGTH }}
             sx={{
               '& .MuiOutlinedInput-root': {
-                bgcolor: '#FAF9F6',
+                bgcolor: '#FAF8F5',
+                borderRadius: 3,
+                '& fieldset': { borderColor: '#E7E5E0' },
+                '&:hover fieldset': { borderColor: '#C7C4BD !important' },
               },
             }}
           />
@@ -223,7 +244,7 @@ export function PostComposer({ user, inputRef }) {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={createPostMutation.isPending}
                 aria-label={imageFile ? 'Change attached image' : 'Attach an image'}
-                sx={{ borderColor: 'divider', color: 'text.secondary' }}
+                sx={{ borderColor: '#DCD9D2', color: 'text.secondary', borderRadius: 2.5, textTransform: 'none' }}
               >
                 {imageFile ? 'Change image' : 'Add image'}
               </Button>
@@ -240,6 +261,7 @@ export function PostComposer({ user, inputRef }) {
               variant="contained"
               endIcon={<SendRoundedIcon fontSize="small" />}
               disabled={!canPublish}
+              sx={{ borderRadius: 2.5, px: 2.5, textTransform: 'none', fontWeight: 750 }}
             >
               {createPostMutation.isPending ? 'Publishing…' : 'Publish'}
             </Button>

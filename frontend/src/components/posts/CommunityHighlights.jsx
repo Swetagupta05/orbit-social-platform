@@ -1,5 +1,5 @@
-import { Avatar, Box, Stack, Typography } from '@mui/material';
-import { getAvatarTone, getInitials } from '../../utils/formatters.js';
+import { Box, Stack, Typography } from '@mui/material';
+import { getAvatarTone } from '../../utils/formatters.js';
 
 export function CommunityHighlights({ posts = [] }) {
   const highlights = [];

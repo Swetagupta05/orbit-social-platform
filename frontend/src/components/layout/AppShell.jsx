@@ -23,7 +23,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { getAvatarTone, getInitials } from '../../utils/formatters.js';
 import { OrbitLogo } from '../brand/OrbitLogo.jsx';
 
-export function AppShell({ children, onComposeFocus, totalPostsCount, contributorCount = 0, photoPostCount = 0 }) {
+export function AppShell({ children, onComposeFocus, totalPostsCount, contributorCount = 0, photoPostCount = 0, recentPosts = [] }) {
   const { user, isAuthenticated, logout } = useAuth();
   const { showSuccess, showError } = useToast();
   const navigate = useNavigate();
@@ -56,6 +56,14 @@ export function AppShell({ children, onComposeFocus, totalPostsCount, contributo
   };
 
   const tone = getAvatarTone(user?.username || '');
+  const recentContributors = [];
+  const seenContributors = new Set();
+  for (const post of recentPosts) {
+    if (!post?.username || seenContributors.has(post.username)) continue;
+    seenContributors.add(post.username);
+    recentContributors.push(post);
+    if (recentContributors.length === 4) break;
+  }
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', pb: { xs: 9, md: 4 } }}>
@@ -329,12 +337,40 @@ export function AppShell({ children, onComposeFocus, totalPostsCount, contributo
               </Stack>
             </Box>
 
-            <Box className="orbit-card" sx={{ p: 2.25, bgcolor: '#F4F1EA' }}>
-              <Typography variant="body2" fontWeight={750} sx={{ mb: 0.75 }}>
-                Make space for good conversations
+            <Box className="orbit-card" sx={{ p: 2.25 }}>
+              <Typography variant="subtitle2" fontWeight={800} sx={{ mb: 0.5 }}>
+                Active in the feed
               </Typography>
-              <Typography variant="caption" color="text.secondary" component="div" sx={{ lineHeight: 1.65 }}>
-                Share something useful, celebrate a moment, and keep replies thoughtful. Text and image posts are welcome.
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
+                People who have shared recently
+              </Typography>
+              {recentContributors.length ? (
+                <Stack spacing={1.5}>
+                  {recentContributors.map((post) => {
+                    const memberTone = getAvatarTone(post.username);
+                    return (
+                      <Stack key={post.userId || post.username} direction="row" spacing={1.1} alignItems="center">
+                        <Avatar sx={{ width: 32, height: 32, fontSize: '0.7rem', fontWeight: 750, bgcolor: memberTone.bg, color: memberTone.fg }}>
+                          {getInitials(post.username)}
+                        </Avatar>
+                        <Box sx={{ minWidth: 0, flex: 1 }}>
+                          <Typography variant="body2" fontWeight={700} noWrap>{post.username}</Typography>
+                          <Typography variant="caption" color="text.secondary" noWrap>
+                            {post.imageUrl ? 'Shared a photo' : 'Shared a post'}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    );
+                  })}
+                </Stack>
+              ) : (
+                <Typography variant="body2" color="text.secondary">
+                  Be the first to share something with the community.
+                </Typography>
+              )}
+              <Divider sx={{ my: 1.5 }} />
+              <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                Share something useful, celebrate a moment, and keep replies thoughtful.
               </Typography>
             </Box>
           </Stack>

@@ -79,13 +79,18 @@ export function PostCard({ post }) {
   const likedByText = formatLikedBySummary(likes);
 
   return (
-    <Box id={`post-${post.id}`} component="article" className="orbit-card orbit-card-interactive" sx={{ p: { xs: 2, sm: 2.75 }, scrollMarginTop: 88 }}> 
+    <Box id={`post-${post.id}`} component="article" className="orbit-card orbit-card-interactive" sx={{
+      p: { xs: 2, sm: 2.75 },
+      scrollMarginTop: 88,
+      borderRadius: { xs: 3, sm: 4 },
+    }}> 
       {/* Author Header */}
       <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.75 }}>
         <Avatar
           sx={{
-            width: 42,
-            height: 42,
+            width: 44,
+            height: 44,
+            border: '2px solid #EEF2FF',
             fontSize: '0.9rem',
             fontWeight: 700,
             bgcolor: tone.bg,
@@ -95,12 +100,12 @@ export function PostCard({ post }) {
           {getInitials(post.username)}
         </Avatar>
         <Box sx={{ minWidth: 0, flex: 1 }}>
-          <Typography variant="subtitle2" fontWeight={700} noWrap>
+          <Typography variant="subtitle2" fontWeight={800} noWrap>
             {post.username}
           </Typography>
           <Tooltip title={formatFullDateTime(post.createdAt)}>
             <Typography variant="caption" color="text.secondary">
-              {formatRelativeTime(post.createdAt)}
+              {formatRelativeTime(post.createdAt)} · on Orbit
             </Typography>
           </Tooltip>
         </Box>
@@ -152,12 +157,24 @@ export function PostCard({ post }) {
         </Box>
       )}
 
+      {(likesCount > 0 || commentsCount > 0) && (
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.1, px: 0.25 }}>
+          <Typography variant="caption" color="text.secondary" fontWeight={650}>
+            {likesCount} {likesCount === 1 ? 'like' : 'likes'}
+          </Typography>
+          <Typography variant="caption" color="text.secondary">
+            {commentsCount} {commentsCount === 1 ? 'comment' : 'comments'}
+          </Typography>
+        </Stack>
+      )}
+
       {likedByText && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
           {likedByText}
         </Typography>
       )}
 
+      <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 1, mt: 0.5 }}>
       {/* Actions */}
       <Stack direction="row" spacing={1} alignItems="center">
         <Button
@@ -209,6 +226,8 @@ export function PostCard({ post }) {
           {commentsCount} {commentsCount === 1 ? 'Comment' : 'Comments'}
         </Button>
       </Stack>
+
+      </Box>
 
       <Collapse in={commentsOpen} unmountOnExit={false}>
         <CommentSection postId={post.id} comments={comments} />

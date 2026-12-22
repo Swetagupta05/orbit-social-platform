@@ -80,6 +80,8 @@ export function PostCard({ post }) {
 
   return (
     <Box id={`post-${post.id}`} component="article" className="orbit-card orbit-card-interactive" sx={{
+      transition: 'border-color 160ms ease, box-shadow 160ms ease',
+      '&:hover': { borderColor: '#D8D4EC', boxShadow: '0 8px 26px rgba(24,24,27,0.045)' },
       p: { xs: 2, sm: 2.75 },
       scrollMarginTop: 88,
       borderRadius: { xs: 3, sm: 4 },
@@ -194,7 +196,9 @@ export function PostCard({ post }) {
           }
           sx={{
             borderRadius: 2.5,
-            px: 1.5,
+            px: 1.75,
+            minWidth: 92,
+            fontWeight: 700,
             color: isLikedByMe ? 'primary.contrastText' : 'text.secondary',
             bgcolor: isLikedByMe ? 'primary.main' : 'transparent',
             '&:hover': {
@@ -215,7 +219,8 @@ export function PostCard({ post }) {
           startIcon={<ChatBubbleOutlineRoundedIcon fontSize="small" />}
           sx={{
             borderRadius: 2.5,
-            px: 1.5,
+            px: 1.75,
+            fontWeight: 700,
             color: commentsOpen ? 'primary.main' : 'text.secondary',
             bgcolor: commentsOpen ? 'primary.light' : 'transparent',
             '&:hover': {

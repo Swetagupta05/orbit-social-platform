@@ -89,7 +89,7 @@ export function FeedPage() {
   };
 
   return (
-    <AppShell onComposeFocus={focusComposer} totalPostsCount={totalPostsCount} contributorCount={contributorCount} photoPostCount={photoPostCount}>
+    <AppShell onComposeFocus={focusComposer} totalPostsCount={totalPostsCount} contributorCount={contributorCount} photoPostCount={photoPostCount} recentPosts={posts}>
       {/* Editorial Feed Header */}
       <Stack
         direction="row"

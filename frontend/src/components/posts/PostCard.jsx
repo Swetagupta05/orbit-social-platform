@@ -79,7 +79,7 @@ export function PostCard({ post }) {
   const likedByText = formatLikedBySummary(likes);
 
   return (
-    <Box component="article" className="orbit-card orbit-card-interactive" sx={{ p: { xs: 2, sm: 2.75 } }}>
+    <Box id={`post-${post.id}`} component="article" className="orbit-card orbit-card-interactive" sx={{ p: { xs: 2, sm: 2.75 }, scrollMarginTop: 88 }}> 
       {/* Author Header */}
       <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.75 }}>
         <Avatar

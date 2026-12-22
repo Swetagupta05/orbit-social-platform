@@ -16,6 +16,7 @@ import { EmptyFeedState } from '../components/feedback/EmptyFeedState.jsx';
 import { ErrorBanner } from '../components/feedback/ErrorBanner.jsx';
 import { FeedSkeleton } from '../components/feedback/FeedSkeleton.jsx';
 import { AppShell } from '../components/layout/AppShell.jsx';
+import { CommunityHighlights } from '../components/posts/CommunityHighlights.jsx';
 import { PostCard } from '../components/posts/PostCard.jsx';
 import { PostComposer } from '../components/posts/PostComposer.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -100,6 +101,8 @@ export function FeedPage() {
           </span>
         </Tooltip>
       </Stack>
+
+      {posts.length > 0 && <CommunityHighlights posts={posts} />}
 
       {/* Post Composer or Guest Invitation */}
       {isHydrating ? (
